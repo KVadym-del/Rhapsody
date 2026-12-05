@@ -1,0 +1,4 @@
+# Windows batch files need CRLF; the Zed Makefile is read by GNU make on Linux too, so it keeps LF.
+*.cmd           text eol=crlf
+*.bat           text eol=crlf
+.zed/Makefile   text eol=lf

@@ -1,0 +1,38 @@
+[
+  { "label": "Configure Cache: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "configure", "CONFIG=Debug"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["cmake"] },
+  { "label": "Configure Cache: Release", "command": "make", "args": ["-f", ".zed/Makefile", "configure", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["cmake"] },
+  { "label": "Configure Cache: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "configure", "CONFIG=Shipping"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["cmake"] },
+  { "label": "Delete Cache and Reconfigure: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "fresh", "CONFIG=Debug"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["cmake"] },
+  { "label": "Delete Cache and Reconfigure: Release", "command": "make", "args": ["-f", ".zed/Makefile", "fresh", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["cmake"] },
+  { "label": "Delete Cache and Reconfigure: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "fresh", "CONFIG=Shipping"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["cmake"] },
+
+  { "label": "Build All: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Debug"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Build All: Release", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Build All: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Shipping"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Rebuild All: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "rebuild", "CONFIG=Debug"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Rebuild All: Release", "command": "make", "args": ["-f", ".zed/Makefile", "rebuild", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Rebuild All: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "rebuild", "CONFIG=Shipping"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Clean All: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "clean", "CONFIG=Debug"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Clean All: Release", "command": "make", "args": ["-f", ".zed/Makefile", "clean", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Clean All: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "clean", "CONFIG=Shipping"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+
+  { "label": "Compile Current File: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "compile", "CONFIG=Debug", "FILE=$ZED_FILE"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Compile Current File: Release", "command": "make", "args": ["-f", ".zed/Makefile", "compile", "CONFIG=Release", "FILE=$ZED_FILE"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Compile Current File: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "compile", "CONFIG=Shipping", "FILE=$ZED_FILE"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+
+  { "label": "Build Rhapsody_Entry: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Debug", "TARGET=Rhapsody_Entry"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Build Rhapsody_Entry: Release", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Release", "TARGET=Rhapsody_Entry"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Build Rhapsody_Entry: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Shipping", "TARGET=Rhapsody_Entry"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Build Rhapsody_Cook: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Debug", "TARGET=Rhapsody_Cook"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+  { "label": "Build Rhapsody_Cook: Release", "command": "make", "args": ["-f", ".zed/Makefile", "build", "CONFIG=Release", "TARGET=Rhapsody_Cook"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["build"] },
+
+  { "label": "Cook Data.rhpak: Release", "command": "make", "args": ["-f", ".zed/Makefile", "pack", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "tags": ["pack"] },
+
+  { "label": "Run Rhapsody_Entry: Debug", "command": "make", "args": ["-f", ".zed/Makefile", "run", "CONFIG=Debug", "TARGET=Rhapsody_Entry"], "cwd": "$ZED_WORKTREE_ROOT", "use_new_terminal": true, "tags": ["run"] },
+  { "label": "Run Rhapsody_Entry: Release", "command": "make", "args": ["-f", ".zed/Makefile", "run", "CONFIG=Release", "TARGET=Rhapsody_Entry"], "cwd": "$ZED_WORKTREE_ROOT", "use_new_terminal": true, "tags": ["run"] },
+  { "label": "Run Rhapsody_Entry: Shipping", "command": "make", "args": ["-f", ".zed/Makefile", "run", "CONFIG=Shipping", "TARGET=Rhapsody_Entry"], "cwd": "$ZED_WORKTREE_ROOT", "use_new_terminal": true, "tags": ["run"] },
+
+  { "label": "Use Debug for clangd", "command": "make", "args": ["-f", ".zed/Makefile", "clangd", "CONFIG=Debug"], "cwd": "$ZED_WORKTREE_ROOT", "reveal": "no_focus", "tags": ["clangd"] },
+  { "label": "Use Release for clangd", "command": "make", "args": ["-f", ".zed/Makefile", "clangd", "CONFIG=Release"], "cwd": "$ZED_WORKTREE_ROOT", "reveal": "no_focus", "tags": ["clangd"] },
+  { "label": "Use Shipping for clangd", "command": "make", "args": ["-f", ".zed/Makefile", "clangd", "CONFIG=Shipping"], "cwd": "$ZED_WORKTREE_ROOT", "reveal": "no_focus", "tags": ["clangd"] }
+]

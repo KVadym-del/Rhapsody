@@ -1,0 +1,43 @@
+[
+  {
+    "label": "Debug Rhapsody_Entry (Windows)",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/out/build/x64-debug/Source/Entry/Rhapsody_Entry.exe",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "sourceLanguages": ["cpp"],
+    "build": "Build Rhapsody_Entry: Debug"
+  },
+  {
+    "label": "Debug Rhapsody_Entry (Linux)",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/out/build/linux-debug/Source/Entry/Rhapsody_Entry",
+    "args": [],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "sourceLanguages": ["cpp"],
+    "build": "Build Rhapsody_Entry: Debug"
+  },
+
+  {
+    "label": "Debug Rhapsody_Cook (Windows)",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/out/build/x64-debug/Source/Tools/Cook/Rhapsody_Cook.exe",
+    "args": ["--project", "Game.rhproject", "--out", "Cache/Debug.rhpak", "--quality", "fast", "Levels/Warehouse.rhlevel"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "sourceLanguages": ["cpp"],
+    "build": "Build Rhapsody_Cook: Debug"
+  },
+  {
+    "label": "Debug Rhapsody_Cook (Linux)",
+    "adapter": "CodeLLDB",
+    "request": "launch",
+    "program": "$ZED_WORKTREE_ROOT/out/build/linux-debug/Source/Tools/Cook/Rhapsody_Cook",
+    "args": ["--project", "Game.rhproject", "--out", "Cache/Debug.rhpak", "--quality", "fast", "Levels/Warehouse.rhlevel"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "sourceLanguages": ["cpp"],
+    "build": "Build Rhapsody_Cook: Debug"
+  }
+]

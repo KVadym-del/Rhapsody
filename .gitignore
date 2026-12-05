@@ -1,0 +1,20 @@
+.vs/
+
+out/
+session-state/
+# Asset pipeline output (derived-data cache, cooked packs)
+Cache/
+*.rhpak
+
+*.rhproject
+
+Logs/
+Docs/
+Assets/
+!Source/Assets
+
+*.toml
+
+.cache
+
+compile_commands.json

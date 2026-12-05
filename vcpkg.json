@@ -1,0 +1,16 @@
+{
+  "dependencies": [
+    "directxmath",
+    "directxtex",
+    "entt",
+    "fmt",
+    "glaze",
+    "glfw3",
+    "meshoptimizer",
+    "mimalloc",
+    "quill",
+    "directx-dxc",
+    "xxhash",
+    "zstd"
+  ]
+}
