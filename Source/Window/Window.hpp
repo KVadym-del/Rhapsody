@@ -3,7 +3,7 @@
 #include <Types.hpp>
 #include <Expected.hpp>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #include <compare>
 #include <functional>

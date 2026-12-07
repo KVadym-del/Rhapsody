@@ -5,7 +5,7 @@
 
 #include <ufbx.h>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #include <memory>
 #include <unordered_map>

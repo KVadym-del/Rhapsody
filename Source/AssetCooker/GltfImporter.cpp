@@ -11,7 +11,7 @@
 
 #include <meshoptimizer.h>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #include <unordered_map>
 

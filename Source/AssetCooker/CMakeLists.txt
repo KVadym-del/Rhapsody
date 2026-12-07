@@ -89,6 +89,9 @@ get_filename_component(_rh_dxc_dir "${_rh_dxc_dll}" DIRECTORY)
 set(RHAPSODY_DXC_RUNTIME_DLLS "${_rh_dxc_dir}/dxcompiler.dll" "${_rh_dxc_dir}/dxil.dll" CACHE INTERNAL "")
 
 function(rhapsody_copy_dxc_runtime target)
+  if (NOT WIN32)
+    return()
+  endif()
   add_custom_command(TARGET ${target} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${RHAPSODY_DXC_RUNTIME_DLLS} $<TARGET_FILE_DIR:${target}>
     COMMENT "Copying DXC runtime next to ${target}"

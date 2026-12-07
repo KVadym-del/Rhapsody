@@ -6,7 +6,15 @@
     "entt",
     "fmt",
     "glaze",
-    "glfw3",
+    {
+      "name": "glfw3",
+      "features": [
+        {
+          "name": "wayland",
+          "platform": "linux"
+        }
+      ]
+    },
     "meshoptimizer",
     "mimalloc",
     "quill",

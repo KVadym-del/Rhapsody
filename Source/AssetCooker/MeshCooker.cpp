@@ -6,8 +6,8 @@
 
 #include <meshoptimizer.h>
 
+#include <DXMath.hpp>
 #include <DirectXCollision.h>
-#include <DirectXMath.h>
 
 #include <algorithm>
 #include <cmath>

@@ -2,7 +2,7 @@
 
 #include "AssetFormat.hpp"
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 #include <DirectXPackedVector.h>
 
 #include <algorithm>

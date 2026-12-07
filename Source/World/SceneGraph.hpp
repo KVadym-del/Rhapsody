@@ -8,7 +8,7 @@
 
 #include <Expected.hpp>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #include <entt/entity/registry.hpp>
 

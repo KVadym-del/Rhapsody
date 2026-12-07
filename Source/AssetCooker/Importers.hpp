@@ -5,7 +5,7 @@
 
 #include <Expected.hpp>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #include <array>
 #include <filesystem>

@@ -4,7 +4,7 @@
 
 #include <Types.hpp>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #include <cstddef>
 #include <type_traits>

@@ -256,9 +256,16 @@ namespace Rhapsody::Config
 				content.remove_prefix(UTF8_BOM.size());
 			}
 
-			RH_CHECK_QUIET(read_into(config, content, file.string()));
+			if (content.find_first_not_of(" \t\r\n") == std::string_view::npos)
+			{
+				RH_LOG_INFO(Category::Core, "config at '{}' is empty, using defaults", file.string());
+			}
+			else
+			{
+				RH_CHECK_QUIET(read_into(config, content, file.string()));
 
-			RH_LOG_INFO(Category::Core, "config loaded from '{}'", file.string());
+				RH_LOG_INFO(Category::Core, "config loaded from '{}'", file.string());
+			}
 		}
 		else
 		{

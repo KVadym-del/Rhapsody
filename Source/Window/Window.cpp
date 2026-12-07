@@ -22,6 +22,10 @@
 #endif
 #include <GLFW/glfw3native.h>
 
+#if defined(RHAPSODY_WINDOW_X11)
+#undef Status
+#endif
+
 static_assert(
 	GLFW_VERSION_MAJOR > 3 || (GLFW_VERSION_MAJOR == 3 && GLFW_VERSION_MINOR >= 4),
 	"Window requires GLFW 3.4+ (runtime platform selection)"

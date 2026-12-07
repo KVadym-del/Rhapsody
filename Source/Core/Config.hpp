@@ -31,7 +31,11 @@ namespace Rhapsody::Config
 
 	struct RendererSettings
 	{
+#if defined(_WIN32)
 		GraphicsApi api{ GraphicsApi::D3D12 };
+#else
+		GraphicsApi api{ GraphicsApi::Vulkan };
+#endif
 		u32         adapter_index{};
 		u32         frames_in_flight{ 2 };
 		bool        msaa{ false };

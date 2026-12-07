@@ -21,7 +21,7 @@
 #include <fstream>
 #include <type_traits>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 
 #if defined(_WIN32)
 extern "C" __declspec(dllimport) int __stdcall IsDebuggerPresent();

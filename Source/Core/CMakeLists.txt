@@ -3,6 +3,7 @@
   Log.hpp
   Expected.hpp
   Types.hpp
+  DXMath.hpp
   Config.cpp
   Config.hpp
   FastIO.hpp

@@ -4,8 +4,8 @@
 
 #include "../Core/Log.hpp"
 
+#include <DXMath.hpp>
 #include <DirectXCollision.h>
-#include <DirectXMath.h>
 
 #include <array>
 #include <cstring>

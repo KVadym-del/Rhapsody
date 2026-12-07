@@ -9,7 +9,7 @@
 
 #include <AssetSystem.hpp>
 
-#include <DirectXMath.h>
+#include <DXMath.hpp>
 #include <DirectXCollision.h>
 
 #include <array>
