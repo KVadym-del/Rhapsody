@@ -100,6 +100,7 @@ namespace Rhapsody::Expected
     X(NRI_STREAMER_CREATION_FAILED,             524)         \
     X(NRI_GET_QUEUE_FAILED,                     525)         \
     X(NRI_QUERY_POOL_CREATION_FAILED,           526)         \
+    X(NRI_IMGUI_CREATION_FAILED,                527)         \
                                                              \
     /* Resources */                                          \
     X(TEXTURE_LOAD_FAILED,                      600)         \
@@ -131,7 +132,10 @@ namespace Rhapsody::Expected
     X(BOOST_INTERPROCESS_ERROR,                 700)         \
                                                              \
     /* Logging */                                            \
-    X(LOG_INIT_FAILED,                          800)
+    X(LOG_INIT_FAILED,                          800)         \
+                                                             \
+    /* Editor */                                             \
+    X(EDITOR_INIT_FAILED,                       900)
 
 	enum class ErrorCode : u32
 	{

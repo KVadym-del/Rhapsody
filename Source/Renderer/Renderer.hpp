@@ -31,6 +31,25 @@ namespace Rhapsody::Renderer
 		Assets::AssetSystem*     assets{};
 	};
 
+	struct OverlayContext
+	{
+		const NRIInterface& nri;
+		nri::CommandBuffer& command_buffer;
+		nri::Streamer&      streamer;
+		nri::Format         attachment_format{ nri::Format::UNKNOWN };
+		bool                linear_color{};
+	};
+
+	class IRenderOverlay
+	{
+	public:
+		virtual ~IRenderOverlay() = default;
+
+		virtual void record_copies(const OverlayContext& context) = 0;
+
+		virtual void record_draws(const OverlayContext& context) = 0;
+	};
+
 	class Renderer
 	{
 	public:
@@ -50,6 +69,28 @@ namespace Rhapsody::Renderer
 		}
 
 		[[nodiscard]] Status render();
+
+		void set_overlay(IRenderOverlay* overlay) noexcept
+		{
+			m_overlay = overlay;
+		}
+
+		[[nodiscard]] nri::Device& device() const noexcept
+		{
+			return *m_device;
+		}
+
+		[[nodiscard]] const NRIInterface& nri_interface() const noexcept
+		{
+			return m_nri;
+		}
+
+		[[nodiscard]] u32 frames_in_flight() const noexcept
+		{
+			return queued_frame_num();
+		}
+
+		void wait_idle() noexcept;
 
 	private:
 		explicit Renderer(const SceneRendererDesc& desc);
@@ -156,5 +197,7 @@ namespace Rhapsody::Renderer
 		f64              m_startTime{};
 
 		std::unique_ptr<SceneAsset> m_scene{};
+
+		IRenderOverlay* m_overlay{};
 	};
 }

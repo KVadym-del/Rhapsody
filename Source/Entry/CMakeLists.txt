@@ -8,6 +8,7 @@ target_link_libraries(Rhapsody_Entry PRIVATE
   Rhapsody_Core
   Rhapsody_Window
   Rhapsody_Renderer
+  Rhapsody_Editor
   Rhapsody_Assets
   Rhapsody_World
 )

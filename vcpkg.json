@@ -1,5 +1,6 @@
 {
   "dependencies": [
+    "directx-dxc",
     "directxmath",
     "directxtex",
     "entt",
@@ -9,8 +10,14 @@
     "meshoptimizer",
     "mimalloc",
     "quill",
-    "directx-dxc",
     "xxhash",
-    "zstd"
+    "zstd",
+    {
+      "name": "imgui",
+      "features": [
+        "docking-experimental",
+        "glfw-binding"
+      ]
+    }
   ]
 }

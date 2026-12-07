@@ -1,17 +1,17 @@
 ﻿add_library(Rhapsody_Core STATIC
-    Log.cpp
-    Log.hpp
-    Expected.hpp
-    Types.hpp
-    Config.cpp
-    Config.hpp
-    FastIO.hpp
-    Windows.cpp
-    POSIX.cpp
-    Detail.hpp
-    Common.cpp
-    Paths.cpp
-    Paths.hpp
+  Log.cpp
+  Log.hpp
+  Expected.hpp
+  Types.hpp
+  Config.cpp
+  Config.hpp
+  FastIO.hpp
+  Windows.cpp
+  POSIX.cpp
+  Detail.hpp
+  Common.cpp
+  Paths.cpp
+  Paths.hpp
 )
 
 if (CMAKE_VERSION VERSION_GREATER 4)
@@ -26,8 +26,8 @@ find_package(glaze CONFIG REQUIRED)
 
 target_link_libraries(Rhapsody_Core PUBLIC fmt::fmt)
 target_link_libraries(Rhapsody_Core PRIVATE
-    quill::quill
-    glaze::glaze
+  quill::quill
+  glaze::glaze
 )
 
 if (RHAPSODY_USE_MIMALLOC)

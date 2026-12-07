@@ -4,6 +4,7 @@
 #include <Config.hpp>
 #include <Paths.hpp>
 #include <Renderer.hpp>
+#include <Editor.hpp>
 
 #include <AssetRegistry.hpp>
 #include <AssetSystem.hpp>
@@ -347,8 +348,22 @@ namespace
 
 		RH_TRY(Category::Core, auto renderer, Renderer::Renderer::create(rendererDesc));
 
-		RH_CHECK(Category::Core, window->loop([&renderer]() -> Status
+		Editor::EditorDesc editorDesc{
+			.window = window.get(),
+			.renderer = renderer.get(),
+		};
+
+		RH_TRY(Category::Core, auto editor, Editor::Editor::create(editorDesc));
+
+		editor->setup([](Editor::Editor& ui)
+			{
+				ui.add_window<Editor::StatsWindow>();
+			}
+		);
+
+		RH_CHECK(Category::Core, window->loop([&editor, &renderer]() -> Status
 				{
+					editor->update();
 					return renderer->render();
 				}
 			)

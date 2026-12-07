@@ -135,6 +135,19 @@ namespace Rhapsody::Renderer
 			return (static_cast<Underlying>(value) & static_cast<Underlying>(bits)) == static_cast<Underlying>(bits);
 		}
 
+		[[nodiscard]] constexpr bool is_linear_color_target(nri::Format format) noexcept
+		{
+			switch (format)
+			{
+				case nri::Format::RGBA8_SRGB:
+				case nri::Format::BGRA8_SRGB:
+				case nri::Format::RGBA16_SFLOAT:
+				return true;
+				default:
+				return false;
+			}
+		}
+
 		[[nodiscard]] u32 ceil_div(u32 value, u32 divisor) noexcept
 		{
 			return (value + divisor - 1) / divisor;
@@ -202,6 +215,14 @@ namespace Rhapsody::Renderer
 	{}
 
 	Renderer::~Renderer() noexcept
+	{
+		if (m_device)
+		{
+			(void)m_nri.DeviceWaitIdle(m_device.get());
+		}
+	}
+
+	void Renderer::wait_idle() noexcept
 	{
 		if (m_device)
 		{
@@ -1197,8 +1218,39 @@ namespace Rhapsody::Renderer
 				m_nri.CmdBarrier(cmd, { .textures = &toAttachment, .textureNum = 1 });
 			}
 
+			nri::AccessLayoutStage backBufferCurrent{ toColor.after };
+
+			if (m_overlay)
+			{
+				const OverlayContext overlay{
+					.nri = m_nri,
+					.command_buffer = cmd,
+					.streamer = *m_streamer,
+					.attachment_format = m_swapChainFormat,
+					.linear_color = is_linear_color_target(m_swapChainFormat),
+				};
+
+				m_overlay->record_copies(overlay);
+
+				constexpr nri::AccessLayoutStage COLOR_STATE{ nri::AccessBits::COLOR_ATTACHMENT_WRITE, nri::Layout::COLOR_ATTACHMENT, nri::StageBits::COLOR_ATTACHMENT };
+
+				const nri::TextureBarrierDesc toOverlay{ .texture = backBuffer.texture, .before = backBufferCurrent, .after = COLOR_STATE };
+				m_nri.CmdBarrier(cmd, { .textures = &toOverlay, .textureNum = 1 });
+				backBufferCurrent = COLOR_STATE;
+
+				const nri::AttachmentDesc overlayColor{
+					.descriptor = backBuffer.colorAttachment.get(),
+					.loadOp = nri::LoadOp::LOAD,
+					.storeOp = nri::StoreOp::STORE
+				};
+
+				m_nri.CmdBeginRendering(cmd, { .colors = &overlayColor, .colorNum = 1 });
+				m_overlay->record_draws(overlay);
+				m_nri.CmdEndRendering(cmd);
+			}
+
 			nri::TextureBarrierDesc toPresent{ toColor };
-			toPresent.before = toColor.after;
+			toPresent.before = backBufferCurrent;
 			toPresent.after = { nri::AccessBits::NONE, nri::Layout::PRESENT, nri::StageBits::NONE };
 
 			const nri::BarrierDesc presentBarrier{ .textures = &toPresent, .textureNum = 1 };
@@ -1226,6 +1278,8 @@ namespace Rhapsody::Renderer
 		};
 
 		RH_CHECK_QUIET(nri_check(m_nri.QueueSubmit(*m_graphicsQueue, submit), ErrorCode::NRI_FAILURE, "queue submit"));
+
+		m_nri.EndStreamerFrame(*m_streamer);
 
 		const nri::Result presented{ m_nri.QueuePresent(*m_swapChain, *releaseSemaphore, 1 + m_frameIndex) };
 

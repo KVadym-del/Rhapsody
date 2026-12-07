@@ -36,12 +36,12 @@ struct quill::Codec<Rhapsody::Expected::Error>
 		std::error_code               cause;
 	};
 
-	static size_t compute_encoded_size(detail::SizeCacheVector&, const Error& error) noexcept
+	static size_t compute_encoded_size(SizeCacheVector&, const Error& error) noexcept
 	{
 		return sizeof(Header) + error.message().size();
 	}
 
-	static void encode(std::byte*& buffer, const detail::SizeCacheVector&, uint32_t&, const Error& error) noexcept
+	static void encode(std::byte*& buffer, const SizeCacheVector&, uint32_t&, const Error& error) noexcept
 	{
 		const auto   message{ error.message() };
 		const Header header{ error.code, static_cast<Rhapsody::u32>(message.size()), error.location, error.cause() };
@@ -106,6 +106,7 @@ namespace Rhapsody::Log
 		Renderer,
 		NRI,
 		Assets,
+		Editor,
 
 		COUNT
 	};
@@ -121,6 +122,7 @@ namespace Rhapsody::Log
 			case Category::Renderer: return "Renderer";
 			case Category::NRI:      return "NRI";
 			case Category::Assets:   return "Assets";
+			case Category::Editor:   return "Editor";
 			case Category::COUNT:    break;
 		}
 

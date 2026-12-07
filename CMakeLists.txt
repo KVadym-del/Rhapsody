@@ -41,6 +41,8 @@ endif()
 add_subdirectory("Source/Window")
 # Rhapsody_Renderer
 add_subdirectory("Source/Renderer")
+# Rhapsody_Editor
+add_subdirectory("Source/Editor")
 # Rhapsody_Entry
 add_subdirectory("Source/Entry")
 # Rhapsody_Cook (offline cooker / packer)
